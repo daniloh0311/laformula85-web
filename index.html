@@ -7,6 +7,8 @@
 <meta name="description" content="Aprende a montar un punto de granizados con los números reales de un negocio que lleva 7 años vendiendo. 20 cupos de fundador a USD 97.">
 <meta name="theme-color" content="#011522">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C2233'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23FFA51F'%3E85%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.laformula85.com/"><meta property="og:url" content="https://www.laformula85.com/">
+<link rel="preload" as="font" type="font/woff2" href="f/fonts/a972324267.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="f/fonts/046090ca20.woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fórmula 85 · Monta tu negocio de granizados">
 <meta property="og:description" content="Aprende a montar un punto de granizados con los números reales de un negocio que lleva 7 años vendiendo. 20 cupos de fundador a USD 97.">
@@ -1397,9 +1399,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
     var imgs=SEG.map(function(s){return new Array(s.n)}), W=0,H=0,dpr=1, sig='', dirty=true, tops=[.5,.34,.5];
     function url(s,i){ return 'f/'+s.d+(i<9?'0':'')+(i+1)+'.webp' }
     /* Carga por pasadas: primero un fotograma de cada tramo, luego uno de cada ocho, de cada cuatro, de cada dos y el resto */
-    var queue=[], seen={}, active=0;
+    /* Los cuadros finos esperan a que la persona empiece a bajar: quien solo mira la portada no gasta datos */
+    var queue=[], resto=[], seen={}, active=0;
     [1e9,8,4,2,1].forEach(function(step){
-      SEG.forEach(function(s,si){ for(var i=0;i<s.n;i+=step){ var id=si+'_'+i; if(!seen[id]){seen[id]=1;queue.push([si,i])} } });
+      SEG.forEach(function(s,si){ for(var i=0;i<s.n;i+=step){ var id=si+'_'+i; if(!seen[id]){seen[id]=1;(step>4?queue:resto).push([si,i])} } });
     });
     function pump(){
       while(active<8&&queue.length){
@@ -1412,6 +1415,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
       }
     }
     pump();
+    ['scroll','touchstart','wheel','keydown'].forEach(function(e){ window.addEventListener(e,function(){ if(resto.length){ queue=queue.concat(resto); resto=[]; pump() } },{once:true,passive:true}) });
     function nearest(si,i){
       var a=imgs[si]; if(a[i]) return a[i];
       for(var d=1;d<a.length;d++){ if(i-d>=0&&a[i-d]) return a[i-d]; if(i+d<a.length&&a[i+d]) return a[i+d] }
